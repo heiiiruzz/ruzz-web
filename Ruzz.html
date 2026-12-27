@@ -16,6 +16,7 @@
       color: white;
     }
     .brand { color: white; font-size: 1.25rem; font-weight: bold; text-decoration: none; }
+    .brand img { display: block; height: 48px; width: auto; }
     .menu { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
     .menu a { color: white; text-decoration: none; }
     .menu a:hover { color: #93c5fd; }
@@ -557,7 +558,9 @@
 </head>
 <body>
   <nav class="navbar" aria-label="Navigasi utama">
-    <a class="brand" href="#beranda">Lihat Layanan</a>
+    <a class="brand" href="#beranda" aria-label="Ruzz">
+      <img src="ruzzbulat.png" alt="" aria-hidden="true">
+    </a>
     <button class="toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
     <ul class="menu" id="menu">
       <li><a href="#beranda">Beranda</a></li>
@@ -577,7 +580,7 @@
             <h2>Layanan &amp; Projects</h2>
             <p>Pembuatan aplikasi, Homestay dan jasa Rental Mobil</p>
           </div>
-          <a class="view-all" href="#projek">Layanan & Projects</a>
+          <a class="view-all" href="#projek">Lihat Semua</a>
         </div>
 
         <div class="project-grid">
@@ -782,7 +785,7 @@
         title: 'Homestay NM',
         description: 'Penginapan nyaman untuk wisata maupun kebutuhan menginap sementara di kawasan Cisurupan.',
         details: [
-          ['Fasilitas kamar', 'AC, Wi-Fi, parkir, dan kamar mandi dalam.'],
+          ['Fasilitas kamar', 'Wi-Fi, parkir, kamar mandi dengan Water Heater.'],
           ['Lokasi', 'Jl. Raya Cisurupan No. 154, Cisurupan, Kabupaten Garut, Jawa Barat.']
         ],
         message: 'Halo Ruzz, saya ingin menanyakan detail dan booking Homestay NM.'
