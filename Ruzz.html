@@ -104,6 +104,7 @@
       border-radius: 13px;
       background: rgb(30 43 68 / 92%);
       box-shadow: 0 10px 24px rgb(2 6 23 / 12%);
+      cursor: pointer;
     }
     .project-cover {
       position: relative;
@@ -137,10 +138,118 @@
       border: 1px solid rgb(148 163 184 / 22%);
       border-radius: 999px;
       font-size: 14px;
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
     }
     .status-green { color: #86efac; background: rgb(22 101 52 / 22%); }
     .status-gold { color: #fcd34d; background: rgb(180 83 9 / 22%); }
     .status-blue { color: #93c5fd; background: rgb(30 64 175 / 25%); }
+    .service-dialog {
+      width: min(560px, calc(100% - 32px));
+      padding: 0;
+      border: 1px solid rgb(148 163 184 / 35%);
+      border-radius: 16px;
+      background: #1e2b44;
+      color: #eef4ff;
+      box-shadow: 0 24px 70px rgb(2 6 23 / 55%);
+    }
+    .service-dialog::backdrop {
+      background: rgb(2 6 23 / 72%);
+      backdrop-filter: blur(3px);
+    }
+    .dialog-content {
+      position: relative;
+      padding: 28px;
+    }
+    .dialog-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgb(148 163 184 / 28%);
+      border-radius: 9px;
+      background: rgb(15 23 42 / 55%);
+      color: #dbe7f7;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .dialog-eyebrow {
+      margin: 0 48px 8px 0;
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .dialog-content h2 {
+      margin: 0 48px 10px 0;
+      font-size: clamp(24px, 5vw, 32px);
+    }
+    .dialog-description {
+      margin: 0 0 22px;
+      color: #bac7dc;
+      line-height: 1.6;
+    }
+    .dialog-details {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+    .dialog-details li {
+      padding: 12px 14px;
+      border: 1px solid rgb(148 163 184 / 18%);
+      border-radius: 10px;
+      background: rgb(15 23 42 / 38%);
+      color: #dbe7f7;
+      line-height: 1.55;
+    }
+    .dialog-details strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #eef4ff;
+    }
+    .dialog-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .whatsapp-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 40;
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 8px 24px rgb(2 6 23 / 35%);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .whatsapp-float:hover,
+    .whatsapp-float:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgb(2 6 23 / 45%);
+    }
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
     .project-meta {
       display: flex;
       gap: 12px;
@@ -148,19 +257,174 @@
       color: #aab6c9;
       font-size: 15px;
     }
+    .testimonials-panel {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 28px 24px 26px;
+      color: #eef4ff;
+      border: 1px solid rgb(148 163 184 / 28%);
+      border-radius: 16px;
+      background: rgb(35 49 78 / 68%);
+      box-shadow: inset 0 1px rgb(255 255 255 / 3%), 0 18px 45px rgb(2 6 23 / 18%);
+    }
+    .testimonials-header {
+      margin-bottom: 22px;
+    }
+    .testimonials-header h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 28px);
+    }
+    .testimonials-header p {
+      margin: 8px 0 0;
+      color: #aab6c9;
+      font-size: clamp(14px, 1.5vw, 18px);
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .testimonial-card {
+      margin: 0;
+      padding: 22px;
+      border: 1px solid rgb(148 163 184 / 24%);
+      border-radius: 13px;
+      background: rgb(30 43 68 / 92%);
+      box-shadow: 0 10px 24px rgb(2 6 23 / 12%);
+    }
+    .testimonial-stars {
+      margin-bottom: 12px;
+      color: #fcd34d;
+      letter-spacing: 2px;
+    }
+    .testimonial-card blockquote {
+      margin: 0 0 18px;
+      color: #dbe7f7;
+      line-height: 1.65;
+    }
+    .testimonial-card footer {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #aab6c9;
+      font-size: 14px;
+    }
+    .testimonial-card footer strong {
+      color: #eef4ff;
+      font-size: 16px;
+    }
+    .site-footer {
+      padding: 48px 24px 24px;
+      color: #dbe7f7;
+      background: #0d1730;
+      border-top: 1px solid rgb(148 163 184 / 28%);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.35fr;
+      gap: 32px;
+    }
+    .footer-section h2,
+    .footer-section h3 {
+      margin: 0 0 16px;
+      color: #eef4ff;
+    }
+    .footer-section h2 {
+      font-size: clamp(22px, 2.4vw, 28px);
+    }
+    .footer-section h3 {
+      font-size: 18px;
+    }
+    .footer-section p,
+    .footer-section address {
+      margin: 0;
+      color: #bac7dc;
+      line-height: 1.7;
+      font-style: normal;
+    }
+    .footer-section address {
+      margin-bottom: 18px;
+    }
+    .operating-hours {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .operating-hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgb(148 163 184 / 14%);
+      color: #bac7dc;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .social-links a,
+    .map-link {
+      display: inline-block;
+      padding: 9px 13px;
+      border: 1px solid rgb(148 163 184 / 28%);
+      border-radius: 8px;
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .map-frame {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      border-radius: 12px;
+      background: #1e2b44;
+    }
+    .map-link {
+      margin-top: 12px;
+    }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgb(148 163 184 / 16%);
+      color: #8fa2bd;
+      text-align: center;
+      font-size: 14px;
+    }
     @media (max-width: 900px) {
       .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .project-card:last-child { grid-column: 1 / -1; }
+      .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .testimonial-card:last-child { grid-column: 1 / -1; }
+      .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-map { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
       .beranda { padding: 12px; }
       .beranda-hero { margin-bottom: 12px; border-radius: 12px; }
+      .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+      }
       .projects-panel { padding: 18px 12px; }
       .projects-header { align-items: flex-start; }
       .view-all { padding: 8px 11px; font-size: 14px; }
       .project-grid { grid-template-columns: 1fr; }
       .project-card:last-child { grid-column: auto; }
       .project-cover { height: 210px; }
+      .testimonials-panel { padding: 18px 12px; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .testimonial-card:last-child { grid-column: auto; }
+      .site-footer { padding: 36px 18px 22px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-map { grid-column: auto; }
+      .dialog-content { padding: 24px 20px 20px; }
     }
     /* Sidebar / drawer menu */
     .sidebar-backdrop {
@@ -317,45 +581,132 @@
         </div>
 
         <div class="project-grid">
-          <article class="project-card">
+          <article class="project-card" data-service="android">
             <div class="project-cover">
               <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Tampilan aplikasi Nova Banking">
             </div>
             <div class="project-content">
               <h3>Aplikasi Android</h3>
               <p class="project-type">Untuk Transaksi & Bisnis</p>
-              <span class="project-status status-green">Order Sekarang</span>
+              <button class="project-status status-green" type="button">Order Sekarang</button>
               <div class="project-meta"><span>◉ 1 Aplikasi</span><span>♡ Mulai Rp 100.000</span></div>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-service="rental">
             <div class="project-cover">
               <img src="grandmax.jpg" alt="Grand Max">
             </div>
             <div class="project-content">
               <h3>Rental Mobil</h3>
               <p class="project-type">Layanan Sewa dan Antar Jemput</p>
-              <span class="project-status status-gold">Hub Via WhatsApp</span>
+              <button class="project-status status-gold" type="button">Lihat Detail Rental</button>
               <div class="project-meta"><span>◉ Mulai Rp 350.000</span><span> ♡ 1 Hari - unit</span></div>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-service="homestay">
             <div class="project-cover">
               <img src="kamar.jpg" alt="Homestay NM">
             </div>
             <div class="project-content">
               <h3>Homestay NM</h3>
               <p class="project-type">Tujuan Wisata dan Penginapan</p>
-              <span class="project-status status-blue">Booking Sekarang</span>
+              <button class="project-status status-blue" type="button">Lihat Detail Homestay</button>
               <div class="project-meta"><span>◉ Mulau Rp 350.000</span><span> ♡ 1 Kamar - Malam</span></div>
             </div>
           </article>
         </div>
       </div>
+      <section class="testimonials-panel" aria-labelledby="testimonials-title">
+        <div class="testimonials-header">
+          <h2 id="testimonials-title">Apa Kata Klien</h2>
+          <p>Pengalaman singkat dari pelanggan yang telah menggunakan layanan Ruzz</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <blockquote>"Aplikasi yang dibuat rapi, mudah digunakan, dan sangat membantu proses transaksi bisnis saya."</blockquote>
+            <footer>
+              <strong>Andi Pratama</strong>
+              <span>Klien Pembuatan Aplikasi</span>
+            </footer>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <blockquote>"Mobil datang tepat waktu dan kondisinya bersih. Pelayanannya ramah serta proses sewa sangat mudah."</blockquote>
+            <footer>
+              <strong>Budi Santoso</strong>
+              <span>Pelanggan Rental Mobil</span>
+            </footer>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <blockquote>"Kamar nyaman, bersih, dan lokasinya praktis. Homestay NM jadi pilihan yang tepat untuk menginap."</blockquote>
+            <footer>
+              <strong>Sari Lestari</strong>
+              <span>Tamu Homestay NM</span>
+            </footer>
+          </article>
+        </div>
+      </section>
     </section>
   </main>
+  <footer class="site-footer" id="kontak">
+    <div class="footer-inner">
+      <section class="footer-section" aria-labelledby="footer-address-title">
+        <h2 id="footer-address-title">Homestay NM &amp; Garasi</h2>
+        <address>
+          Jl.Raya Cisurupan No. 154, Kelurahan Cisurupan,<br>
+          Kecamatan Cisurupan, Kabupaten Garut,<br>
+          Jawa Barat 44163
+        </address>
+        <p></p>
+        <div class="social-links" aria-label="Media sosial Ruzz">
+          <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://facebook.com/username" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.tiktok.com/@username" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </section>
+
+      <section class="footer-section" aria-labelledby="hours-title">
+        <h3 id="hours-title">Jam Operasional</h3>
+        <ul class="operating-hours">
+          <li><span>Senin - Jumat</span><span>08.00 - 21.00</span></li>
+          <li><span>Sabtu</span><span>08.00 - 22.00</span></li>
+          <li><span>Minggu</span><span>09.00 - 20.00</span></li>
+        </ul>
+        <p></p>
+      </section>
+
+      <section class="footer-section footer-map" aria-labelledby="map-title">
+        <h3 id="map-title">Lokasi Kami</h3>
+        <iframe
+  class="map-frame"
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.3812476244448!2d107.7925422!3d-7.3109964000000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68a5006f8be8f3%3A0x359c05974686e6fd!2sHomestay%20NM%2C%20Cisurupan%2C%20Papandayan%20Garut!5e0!3m2!1sid!2sid!4v1798352231726!5m2!1sid!2sid"
+  title="Peta lokasi Homestay NM dan Garasi"
+  style="border:0;"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+        <a class="map-link" href="https://maps.app.goo.gl/7uwZgoMZGaAteDHB6" target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Ruzz. Semua hak dilindungi.
+    </div>
+  </footer>
+  <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" aria-label="Tutup rincian">×</button>
+      <p class="dialog-eyebrow">Rincian Layanan</p>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-description" id="dialog-description"></p>
+      <ul class="dialog-details" id="dialog-details"></ul>
+      <a class="dialog-whatsapp" id="dialog-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Lanjut ke WhatsApp</a>
+    </div>
+  </dialog>
   <div class="sidebar-backdrop" aria-hidden="true"></div>
   <aside class="sidebar" aria-label="Menu samping">
     <div class="sidebar-head">
@@ -389,6 +740,11 @@
       </ul>
     </nav>
   </aside>
+  <a class="whatsapp-float" href="https://wa.me/6285295330321?text=Halo%20Ruzz%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda." target="_blank" rel="noopener noreferrer" aria-label="Tanya Ruzz melalui WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2a9.84 9.84 0 0 0-8.5 14.78L2.1 21.88l5.25-1.38A9.94 9.94 0 1 0 12.04 2Zm0 18.09a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-3.12.82.83-3.04-.2-.31A8.1 8.1 0 1 1 12.04 20.09Zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/>
+    </svg>
+  </a>
   <script>
     const toggle = document.querySelector('.toggle');
     const menu = document.querySelector('#menu');
@@ -396,6 +752,72 @@
     const sidebarBackdrop = document.querySelector('.sidebar-backdrop');
     const closeSidebar = document.querySelector('.close-sidebar');
     const menuTrigger = document.querySelector('#menu-trigger');
+    const serviceDialog = document.querySelector('#service-dialog');
+    const dialogTitle = document.querySelector('#dialog-title');
+    const dialogDescription = document.querySelector('#dialog-description');
+    const dialogDetails = document.querySelector('#dialog-details');
+    const dialogWhatsapp = document.querySelector('#dialog-whatsapp');
+    const dialogClose = document.querySelector('.dialog-close');
+    const serviceData = {
+      android: {
+        title: 'Aplikasi Android',
+        description: 'Solusi aplikasi Android yang disesuaikan untuk kebutuhan transaksi dan operasional bisnis.',
+        details: [
+          ['Fitur yang didapat', 'Antarmuka responsif, login pengguna, dashboard, pencatatan transaksi, laporan, serta notifikasi. Fitur tambahan dapat disesuaikan.'],
+          ['Estimasi pengerjaan', 'Sekitar 7–21 hari kerja, tergantung kompleksitas fitur dan kecepatan persetujuan desain serta materi.']
+        ],
+        message: 'Halo Ruzz, saya ingin konsultasi dan order Aplikasi Android.'
+      },
+      rental: {
+        title: 'Rental Mobil',
+        description: 'Pilihan sewa mobil yang fleksibel untuk perjalanan pribadi, keluarga, maupun kebutuhan bisnis.',
+        details: [
+          ['Pilihan layanan', 'Lepas kunci atau dengan sopir.'],
+          ['Syarat sewa', 'KTP dan SIM yang masih berlaku, jadwal serta tujuan perjalanan, serta deposit sesuai ketentuan unit.'],
+          ['Kapasitas penumpang', 'Grand Max dapat menampung hingga 7 penumpang.'],
+          ['Area layanan', 'Garut dan kawasan sekitar, serta perjalanan ke Bandung dan wilayah Jawa Barat sesuai kesepakatan.']
+        ],
+        message: 'Halo Ruzz, saya ingin menanyakan detail Rental Mobil.'
+      },
+      homestay: {
+        title: 'Homestay NM',
+        description: 'Penginapan nyaman untuk wisata maupun kebutuhan menginap sementara di kawasan Cisurupan.',
+        details: [
+          ['Fasilitas kamar', 'AC, Wi-Fi, parkir, dan kamar mandi dalam.'],
+          ['Lokasi', 'Jl. Raya Cisurupan No. 154, Cisurupan, Kabupaten Garut, Jawa Barat.']
+        ],
+        message: 'Halo Ruzz, saya ingin menanyakan detail dan booking Homestay NM.'
+      }
+    };
+
+    const openServiceDialog = (serviceKey) => {
+      const service = serviceData[serviceKey];
+      if (!service) return;
+
+      dialogTitle.textContent = service.title;
+      dialogDescription.textContent = service.description;
+      dialogDetails.replaceChildren();
+
+      service.details.forEach(([label, value]) => {
+        const item = document.createElement('li');
+        const title = document.createElement('strong');
+        title.textContent = label;
+        item.append(title, document.createTextNode(value));
+        dialogDetails.append(item);
+      });
+
+      dialogWhatsapp.href = `https://wa.me/RuzZ.inc?text=${encodeURIComponent(service.message)}`;
+      serviceDialog.showModal();
+    };
+
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('click', () => openServiceDialog(card.dataset.service));
+    });
+
+    dialogClose.addEventListener('click', () => serviceDialog.close());
+    serviceDialog.addEventListener('click', (event) => {
+      if (event.target === serviceDialog) serviceDialog.close();
+    });
 
     toggle.addEventListener('click', () => {
       const isOpen = menu.classList.toggle('open');
