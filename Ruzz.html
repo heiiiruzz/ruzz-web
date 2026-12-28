@@ -127,6 +127,18 @@
       margin: 0 0 7px;
       font-size: clamp(18px, 1.8vw, 22px);
     }
+    .project-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .project-title img {
+      flex: 0 0 auto;
+      width: auto;
+      height: 40px;
+      object-fit: contain;
+    }
     .project-type {
       margin: 0;
       color: #aeb8ca;
@@ -257,6 +269,95 @@
       margin-top: 16px;
       color: #aab6c9;
       font-size: 15px;
+    }
+    .media-library {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 28px 24px 26px;
+      color: #eef4ff;
+      border: 1px solid rgb(148 163 184 / 28%);
+      border-radius: 16px;
+      background: rgb(35 49 78 / 68%);
+      box-shadow: inset 0 1px rgb(255 255 255 / 3%), 0 18px 45px rgb(2 6 23 / 18%);
+    }
+    .media-library[hidden] {
+      display: none;
+    }
+    .media-header {
+      margin-bottom: 22px;
+    }
+    .media-header h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 28px);
+    }
+    .media-header p {
+      margin: 8px 0 0;
+      color: #aab6c9;
+      font-size: clamp(14px, 1.5vw, 18px);
+    }
+    .media-upload-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 16px;
+      border: 1px solid rgb(148 163 184 / 24%);
+      border-radius: 13px;
+      background: rgb(30 43 68 / 92%);
+    }
+    .media-upload-form input {
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid rgb(148 163 184 / 35%);
+      border-radius: 9px;
+      background: #0f172a;
+      color: #eef4ff;
+      font: inherit;
+    }
+    .media-upload-form button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 9px;
+      background: #2563eb;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .media-upload-form button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+    .media-status {
+      min-height: 20px;
+      margin: -10px 0 18px;
+      color: #bac7dc;
+      font-size: 14px;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .media-item {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgb(148 163 184 / 24%);
+      border-radius: 13px;
+      background: rgb(30 43 68 / 92%);
+      box-shadow: 0 10px 24px rgb(2 6 23 / 12%);
+    }
+    .media-item img {
+      width: 100%;
+      height: 220px;
+      display: block;
+      object-fit: cover;
+      background: #dfe7f1;
+    }
+    .media-item figcaption {
+      padding: 14px 16px;
+      color: #dbe7f7;
+      font-weight: 700;
     }
     .testimonials-panel {
       max-width: 1180px;
@@ -401,6 +502,7 @@
       .project-card:last-child { grid-column: 1 / -1; }
       .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .testimonial-card:last-child { grid-column: 1 / -1; }
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-map { grid-column: 1 / -1; }
     }
@@ -419,6 +521,9 @@
       .project-grid { grid-template-columns: 1fr; }
       .project-card:last-child { grid-column: auto; }
       .project-cover { height: 210px; }
+      .media-library { padding: 18px 12px; }
+      .media-upload-form { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: 1fr; }
       .testimonials-panel { padding: 18px 12px; }
       .testimonial-grid { grid-template-columns: 1fr; }
       .testimonial-card:last-child { grid-column: auto; }
@@ -589,7 +694,10 @@
               <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Tampilan aplikasi Nova Banking">
             </div>
             <div class="project-content">
-              <h3>Aplikasi Android</h3>
+              <h3 class="project-title">
+                <span>Aplikasi Android</span>
+                <img src="logoruzz.png" alt="Logo Ruzz">
+              </h3>
               <p class="project-type">Untuk Transaksi & Bisnis</p>
               <button class="project-status status-green" type="button">Order Sekarang</button>
               <div class="project-meta"><span>◉ 1 Aplikasi</span><span>♡ Mulai Rp 100.000</span></div>
@@ -601,7 +709,10 @@
               <img src="grandmax.jpg" alt="Grand Max">
             </div>
             <div class="project-content">
-              <h3>Rental Mobil</h3>
+              <h3 class="project-title">
+                <span>Rental Mobil</span>
+                <img src="nmtravel.jpg" alt="Logo NM Travel">
+              </h3>
               <p class="project-type">Layanan Sewa dan Antar Jemput</p>
               <button class="project-status status-gold" type="button">Lihat Detail Rental</button>
               <div class="project-meta"><span>◉ Mulai Rp 350.000</span><span> ♡ 1 Hari - unit</span></div>
@@ -613,7 +724,10 @@
               <img src="kamar.jpg" alt="Homestay NM">
             </div>
             <div class="project-content">
-              <h3>Homestay NM</h3>
+              <h3 class="project-title">
+                <span>Homestay NM</span>
+                <img src="homestayNM.jpg" alt="Logo Homestay NM">
+              </h3>
               <p class="project-type">Tujuan Wisata dan Penginapan</p>
               <button class="project-status status-blue" type="button">Lihat Detail Homestay</button>
               <div class="project-meta"><span>◉ Mulau Rp 350.000</span><span> ♡ 1 Kamar - Malam</span></div>
@@ -621,6 +735,19 @@
           </article>
         </div>
       </div>
+      <section class="media-library" id="media" aria-labelledby="media-library-title" hidden>
+        <div class="media-header">
+          <h2 id="media-library-title">Media Library</h2>
+          <p>Lihat foto yang sudah ada atau unggah foto baru untuk ditampilkan kepada semua pengunjung.</p>
+        </div>
+        <form class="media-upload-form" id="media-upload-form">
+          <input id="media-photo-title" name="title" type="text" maxlength="80" placeholder="Judul foto (opsional)">
+          <input id="media-file" name="photo" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
+          <button type="submit">Unggah Foto</button>
+        </form>
+        <p class="media-status" id="media-status" role="status" aria-live="polite"></p>
+        <div class="media-grid" id="media-grid"></div>
+      </section>
       <section class="testimonials-panel" aria-labelledby="testimonials-title">
         <div class="testimonials-header">
           <h2 id="testimonials-title">Apa Kata Klien</h2>
@@ -737,7 +864,7 @@
         <li><a href="#analitik"><span class="sidebar-icon">▥</span> Analytics &amp; Reach</a></li>
         <li><a href="#klien"><span class="sidebar-icon">✉</span> Inquiries &amp; Clients</a></li>
         <li><a href="#layanan"><span class="sidebar-icon">⚙</span> Services &amp; Skills</a></li>
-        <li><a href="#media"><span class="sidebar-icon">▧</span> Media Library</a></li>
+        <li><a href="#media" id="media-link"><span class="sidebar-icon">▧</span> Media Library</a></li>
         <li><a href="#pengaturan"><span class="sidebar-icon">⚙</span> Settings</a></li>
       </ul>
     </nav>
@@ -747,6 +874,8 @@
       <path d="M12.04 2a9.84 9.84 0 0 0-8.5 14.78L2.1 21.88l5.25-1.38A9.94 9.94 0 1 0 12.04 2Zm0 18.09a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-3.12.82.83-3.04-.2-.31A8.1 8.1 0 1 1 12.04 20.09Zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/>
     </svg>
   </a>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script>
     const toggle = document.querySelector('.toggle');
     const menu = document.querySelector('#menu');
@@ -760,6 +889,33 @@
     const dialogDetails = document.querySelector('#dialog-details');
     const dialogWhatsapp = document.querySelector('#dialog-whatsapp');
     const dialogClose = document.querySelector('.dialog-close');
+    const mediaUploadForm = document.querySelector('#media-upload-form');
+    const mediaFileInput = document.querySelector('#media-file');
+    const mediaTitleInput = document.querySelector('#media-photo-title');
+    const mediaGrid = document.querySelector('#media-grid');
+    const mediaStatus = document.querySelector('#media-status');
+    const mediaLibrary = document.querySelector('#media');
+    const mediaLink = document.querySelector('#media-link');
+    const supabaseConfig = window.SUPABASE_CONFIG || {};
+    const supabaseBucket = supabaseConfig.bucket || 'media-library';
+    const supabaseConfigured = Boolean(
+      supabaseConfig.url
+      && supabaseConfig.url.startsWith('https://')
+      && supabaseConfig.anonKey
+      && !supabaseConfig.anonKey.includes('ISI_ANON_KEY')
+    );
+    const supabaseClient = supabaseConfigured && window.supabase
+      ? window.supabase.createClient(supabaseConfig.url, supabaseConfig.anonKey)
+      : null;
+    const existingMedia = [
+      { title: 'Kamar Homestay', src: 'kamar.jpg' },
+      { title: 'Grand Max', src: 'grandmax.jpg' },
+      { title: 'Homestay NM', src: 'homestay.jpg' },
+      { title: 'Logo Homestay NM', src: 'homestayNM.jpg' },
+      { title: 'Logo NM Travel', src: 'nmtravel.jpg' },
+      { title: 'Logo Ruzz', src: 'logoruzz.png' },
+      { title: 'Logo Ruzz Bulat', src: 'ruzzbulat.png' }
+    ];
     const serviceData = {
       android: {
         title: 'Aplikasi Android',
@@ -816,6 +972,128 @@
       card.addEventListener('click', () => openServiceDialog(card.dataset.service));
     });
 
+    const renderMedia = (items) => {
+      mediaGrid.replaceChildren();
+      items.forEach((item) => {
+        const figure = document.createElement('figure');
+        const image = document.createElement('img');
+        const caption = document.createElement('figcaption');
+
+        image.src = item.src;
+        image.alt = item.title;
+        image.loading = 'lazy';
+        caption.textContent = item.title;
+        figure.className = 'media-item';
+        figure.append(image, caption);
+        mediaGrid.append(figure);
+      });
+    };
+
+    const loadMedia = async () => {
+      renderMedia(existingMedia);
+      mediaStatus.textContent = 'Memuat foto unggahan...';
+
+      if (!supabaseClient) {
+        mediaStatus.textContent = 'Supabase belum dikonfigurasi. Isi supabase-config.js terlebih dahulu.';
+        return;
+      }
+
+      try {
+        const { data, error } = await supabaseClient.storage
+          .from(supabaseBucket)
+          .list('public', {
+            limit: 100,
+            offset: 0,
+            sortBy: { column: 'created_at', order: 'desc' }
+          });
+
+        if (error) throw error;
+
+        const uploadedMedia = data
+          .filter((item) => item.name && item.id)
+          .map((item) => {
+            const { data: publicUrl } = supabaseClient.storage
+              .from(supabaseBucket)
+              .getPublicUrl(`public/${item.name}`);
+            const title = item.name
+              .replace(/^\d+_[a-f0-9-]+-/, '')
+              .replace(/\.[^.]+$/, '')
+              .replace(/[-_]+/g, ' ');
+
+            return { title: title || 'Foto pengunjung', src: publicUrl.publicUrl };
+          });
+
+        renderMedia([...existingMedia, ...uploadedMedia]);
+        mediaStatus.textContent = `${uploadedMedia.length} foto unggahan tersedia.`;
+      } catch (error) {
+        mediaStatus.textContent = `Foto unggahan belum dapat dimuat: ${error.message}`;
+      }
+    };
+
+    mediaUploadForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const file = mediaFileInput.files[0];
+      const uploadButton = mediaUploadForm.querySelector('button[type="submit"]');
+
+      if (!file) {
+        mediaStatus.textContent = 'Pilih foto yang ingin diunggah.';
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        mediaStatus.textContent = 'Ukuran foto maksimal 5 MB.';
+        return;
+      }
+
+      if (!supabaseClient) {
+        mediaStatus.textContent = 'Supabase belum dikonfigurasi. Isi supabase-config.js terlebih dahulu.';
+        return;
+      }
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        mediaStatus.textContent = 'Format foto harus JPEG, PNG, GIF, atau WEBP.';
+        return;
+      }
+
+      const extension = file.type.split('/')[1] === 'jpeg' ? 'jpg' : file.type.split('/')[1];
+      const title = mediaTitleInput.value.trim() || 'Foto pengunjung';
+      const safeTitle = title
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9_-]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 40) || 'foto';
+      const uploadId = window.crypto?.randomUUID
+        ? window.crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      const filePath = `public/${Date.now()}_${uploadId}-${safeTitle}.${extension}`;
+      uploadButton.disabled = true;
+      mediaStatus.textContent = 'Mengunggah foto...';
+
+      try {
+        const { error } = await supabaseClient.storage
+          .from(supabaseBucket)
+          .upload(filePath, file, {
+            cacheControl: '3600',
+            contentType: file.type,
+            upsert: false,
+            metadata: { title }
+          });
+
+        if (error) throw error;
+        mediaUploadForm.reset();
+        mediaStatus.textContent = 'Foto berhasil diunggah dan terlihat oleh semua pengunjung.';
+        await loadMedia();
+      } catch (error) {
+        mediaStatus.textContent = `Foto gagal diunggah: ${error.message}`;
+      } finally {
+        uploadButton.disabled = false;
+      }
+    });
+
+    loadMedia();
+
     dialogClose.addEventListener('click', () => serviceDialog.close());
     serviceDialog.addEventListener('click', (event) => {
       if (event.target === serviceDialog) serviceDialog.close();
@@ -846,6 +1124,16 @@
       sidebarBackdrop.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Buka menu');
+    });
+
+    mediaLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      mediaLibrary.hidden = false;
+      sidebar.classList.remove('open');
+      sidebarBackdrop.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Buka menu');
+      mediaLibrary.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     menuTrigger.addEventListener('click', (e) => {
