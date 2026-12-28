@@ -12,7 +12,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 1rem 1.5rem;
-      background: #1f2937;
+      background: #1f2937 url("back4.jpg") center / cover no-repeat;
       color: white;
     }
     .brand { color: white; font-size: 1.25rem; font-weight: bold; text-decoration: none; }
@@ -33,7 +33,7 @@
     .beranda {
       min-height: 300px;
       padding: 2rem;
-      background: #111b2f;
+      background: #111b2f  url("background.jpg") center / cover no-repeat;
     }
     .beranda-hero {
       max-width: 1180px;
@@ -42,7 +42,7 @@
       overflow: hidden;
       border: 1px solid rgb(148 163 184 / 28%);
       border-radius: 16px;
-      background: #0d1730;
+      background: #0d1730 url("background.jpg") center / cover no-repeat;
       box-shadow: 0 18px 45px rgb(2 6 23 / 18%);
     }
     .beranda-hero h1 {
@@ -252,6 +252,9 @@
       color: #fff;
       box-shadow: 0 8px 24px rgb(2 6 23 / 35%);
       transition: transform .2s ease, box-shadow .2s ease;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
     .whatsapp-float:hover,
     .whatsapp-float:focus-visible {
@@ -259,9 +262,14 @@
       box-shadow: 0 12px 28px rgb(2 6 23 / 45%);
     }
     .whatsapp-float svg {
-      width: 30px;
-      height: 30px;
+      width: 35px;
+      height: 35px;
       fill: currentColor;
+    }
+    .whatsapp-float.dragging {
+      cursor: grabbing;
+      transform: none;
+      transition: none;
     }
     .project-meta {
       display: flex;
@@ -896,6 +904,7 @@
     const mediaStatus = document.querySelector('#media-status');
     const mediaLibrary = document.querySelector('#media');
     const mediaLink = document.querySelector('#media-link');
+    const whatsappFloat = document.querySelector('.whatsapp-float');
     const supabaseConfig = window.SUPABASE_CONFIG || {};
     const supabaseBucket = supabaseConfig.bucket || 'media-library';
     const supabaseConfigured = Boolean(
@@ -1143,6 +1152,90 @@
       toggle.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
       sidebar.classList.toggle('open');
       sidebarBackdrop.classList.toggle('open');
+    });
+
+    let whatsappDrag = null;
+    let whatsappHoldTimer = null;
+    let suppressWhatsappClick = false;
+
+    const clearWhatsappHold = () => {
+      if (whatsappHoldTimer) {
+        clearTimeout(whatsappHoldTimer);
+        whatsappHoldTimer = null;
+      }
+    };
+
+    whatsappFloat.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+      clearWhatsappHold();
+      const rect = whatsappFloat.getBoundingClientRect();
+      whatsappDrag = {
+        pointerId: event.pointerId,
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        active: false
+      };
+      whatsappFloat.setPointerCapture(event.pointerId);
+
+      whatsappHoldTimer = setTimeout(() => {
+        if (!whatsappDrag || whatsappDrag.pointerId !== event.pointerId) return;
+
+        const currentRect = whatsappFloat.getBoundingClientRect();
+        whatsappFloat.style.left = `${currentRect.left}px`;
+        whatsappFloat.style.top = `${currentRect.top}px`;
+        whatsappFloat.style.right = 'auto';
+        whatsappFloat.style.bottom = 'auto';
+        whatsappDrag.active = true;
+        whatsappFloat.classList.add('dragging');
+      }, 300);
+    });
+
+    whatsappFloat.addEventListener('pointermove', (event) => {
+      if (!whatsappDrag || whatsappDrag.pointerId !== event.pointerId || !whatsappDrag.active) return;
+
+      event.preventDefault();
+      const rect = whatsappFloat.getBoundingClientRect();
+      const left = Math.min(
+        Math.max(event.clientX - whatsappDrag.offsetX, 0),
+        window.innerWidth - rect.width
+      );
+      const top = Math.min(
+        Math.max(event.clientY - whatsappDrag.offsetY, 0),
+        window.innerHeight - rect.height
+      );
+
+      whatsappFloat.style.left = `${left}px`;
+      whatsappFloat.style.top = `${top}px`;
+      suppressWhatsappClick = true;
+    });
+
+    const finishWhatsappDrag = (event) => {
+      if (!whatsappDrag || whatsappDrag.pointerId !== event.pointerId) return;
+
+      clearWhatsappHold();
+      whatsappFloat.classList.remove('dragging');
+      if (whatsappFloat.hasPointerCapture(event.pointerId)) {
+        whatsappFloat.releasePointerCapture(event.pointerId);
+      }
+      whatsappDrag = null;
+
+      if (suppressWhatsappClick) {
+        setTimeout(() => {
+          suppressWhatsappClick = false;
+        }, 0);
+      }
+    };
+
+    whatsappFloat.addEventListener('pointerup', finishWhatsappDrag);
+    whatsappFloat.addEventListener('pointercancel', finishWhatsappDrag);
+    whatsappFloat.addEventListener('click', (event) => {
+      if (!suppressWhatsappClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    whatsappFloat.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
     });
   </script>
 </body>
