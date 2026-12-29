@@ -2,11 +2,15 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1024, initial-scale=1.0">
   <title>Ruzz web</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; }
+    body {
+      min-width: 1024px;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
     .navbar {
       display: flex;
       align-items: center;
@@ -33,7 +37,7 @@
     .beranda {
       min-height: 300px;
       padding: 2rem;
-      background: #111b2f  url("background.jpg") center / cover no-repeat;
+      background: #111b2f  url("back2.jpg") center / cover no-repeat;
     }
     .beranda-hero {
       max-width: 1180px;
@@ -240,13 +244,14 @@
     }
     .whatsapp-float {
       position: fixed;
-      right: 24px;
-      bottom: 24px;
+      right: 15%;
+      bottom: 96px;
       z-index: 40;
       display: grid;
-      width: 56px;
-      height: 56px;
+      width: 62px;
+      height: 62px;
       place-items: center;
+      margin-right: -31px;
       border-radius: 50%;
       background: #25d366;
       color: #fff;
@@ -505,41 +510,6 @@
       text-align: center;
       font-size: 14px;
     }
-    @media (max-width: 900px) {
-      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project-card:last-child { grid-column: 1 / -1; }
-      .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .testimonial-card:last-child { grid-column: 1 / -1; }
-      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-map { grid-column: 1 / -1; }
-    }
-    @media (max-width: 600px) {
-      .beranda { padding: 12px; }
-      .beranda-hero { margin-bottom: 12px; border-radius: 12px; }
-      .whatsapp-float {
-        right: 16px;
-        bottom: 16px;
-        width: 52px;
-        height: 52px;
-      }
-      .projects-panel { padding: 18px 12px; }
-      .projects-header { align-items: flex-start; }
-      .view-all { padding: 8px 11px; font-size: 14px; }
-      .project-grid { grid-template-columns: 1fr; }
-      .project-card:last-child { grid-column: auto; }
-      .project-cover { height: 210px; }
-      .media-library { padding: 18px 12px; }
-      .media-upload-form { grid-template-columns: 1fr; }
-      .media-grid { grid-template-columns: 1fr; }
-      .testimonials-panel { padding: 18px 12px; }
-      .testimonial-grid { grid-template-columns: 1fr; }
-      .testimonial-card:last-child { grid-column: auto; }
-      .site-footer { padding: 36px 18px 22px; }
-      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
-      .footer-map { grid-column: auto; }
-      .dialog-content { padding: 24px 20px 20px; }
-    }
     /* Sidebar / drawer menu */
     .sidebar-backdrop {
       position: fixed;
@@ -653,19 +623,6 @@
       text-align: center;
       font-family: Arial, sans-serif;
       font-size: 25px;
-    }
-    @media (max-width: 600px) {
-      .navbar { flex-wrap: wrap; }
-      .toggle { display: block; }
-      .menu {
-        display: none;
-        flex-basis: 100%;
-        flex-direction: column;
-        gap: 0;
-        padding-top: .75rem;
-      }
-      .menu.open { display: flex; }
-      .menu a { display: block; padding: .75rem 0; }
     }
   </style>
 </head>
