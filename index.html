@@ -208,6 +208,67 @@
       background: rgb(2 6 23 / 72%);
       backdrop-filter: blur(3px);
     }
+    .promo-dialog {
+      width: min(520px, calc(100% - 32px));
+      padding: 0;
+      border: 1px solid rgb(252 211 77 / 55%);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #17233b, #263b5f);
+      color: #eef4ff;
+      box-shadow: 0 24px 70px rgb(2 6 23 / 65%);
+    }
+    .promo-dialog::backdrop {
+      background: rgb(2 6 23 / 72%);
+      backdrop-filter: blur(4px);
+    }
+    .promo-content {
+      position: relative;
+      padding: 38px 30px 30px;
+      text-align: center;
+    }
+    .promo-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgb(148 163 184 / 28%);
+      border-radius: 50%;
+      background: rgb(15 23 42 / 75%);
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .promo-badge {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgb(252 211 77 / 16%);
+      color: #fcd34d;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .promo-content h2 {
+      margin: 0 20px 18px;
+      font-size: clamp(24px, 6vw, 36px);
+      line-height: 1.25;
+    }
+    .promo-booking {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+    }
     .dialog-content {
       position: relative;
       padding: 28px;
@@ -849,11 +910,18 @@
                 <img src="homestayNM.jpg" alt="Logo Homestay NM">
               </h3>
               <p class="project-type">Tujuan Wisata dan Penginapan</p>
-              <button class="project-status status-blue" type="button">Lihat Detail Homestay</button>
-              <div class="project-meta"><span>◉ Mulau Rp 350.000</span><span> ♡ 1 Kamar - Malam</span></div>
+              <button class="project-status status-blue" type="button">AMBIL PROMO</button>
+              <div class="project-meta"><span>♡ 1 Kamar - Malam</span></div>
+
+              <div class="harga-box">
+                <del class="harga-coret">Rp 500.000</del>
+                <strong class="harga-baru"> Rp 300.000</strong>
+                <span class="badge-diskon">Hemat 30%</span>
+              </div>
             </div>
           </article>
         </div>
+        
       </div>
       <section class="media-library" id="media" aria-labelledby="media-library-title" hidden>
         <div class="media-header">
@@ -978,6 +1046,14 @@
       &copy; 2026 Ruzz. Semua hak dilindungi.
     </div>
   </footer>
+  <dialog class="promo-dialog" id="promo-dialog" aria-labelledby="promo-title">
+    <div class="promo-content">
+      <button class="promo-close" type="button" aria-label="Sembunyikan promo">×</button>
+      <p class="promo-badge">Penawaran Terbatas</p>
+      <h2 id="promo-title">Promo Akhir Tahun HOMESTAY NM Booking Sekarang juga</h2>
+      <a class="promo-booking" href="https://wa.me/6285295330321?text=Halo%20Ruzz%2C%20saya%20ingin%20Booking%20Promo%20Akhir%20Tahun%20Homestay%20NM." target="_blank" rel="noopener noreferrer">Booking Sekarang</a>
+    </div>
+  </dialog>
   <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title">
     <div class="dialog-content">
       <button class="dialog-close" type="button" aria-label="Tutup rincian">×</button>
@@ -1036,6 +1112,8 @@
     const closeSidebar = document.querySelector('.close-sidebar');
     const menuTrigger = document.querySelector('#menu-trigger');
     const serviceDialog = document.querySelector('#service-dialog');
+    const promoDialog = document.querySelector('#promo-dialog');
+    const promoClose = document.querySelector('.promo-close');
     const dialogTitle = document.querySelector('#dialog-title');
     const dialogDescription = document.querySelector('#dialog-description');
     const dialogDetails = document.querySelector('#dialog-details');
@@ -1285,6 +1363,24 @@
     });
 
     loadMedia();
+
+    if (promoDialog && !localStorage.getItem('promoAkhirTahunHomestayNmSeen')) {
+      window.addEventListener('load', () => {
+        if (!promoDialog.open) promoDialog.showModal();
+      });
+    }
+
+    const hidePromoDialog = () => {
+      localStorage.setItem('promoAkhirTahunHomestayNmSeen', 'true');
+      promoDialog.close();
+    };
+
+    if (promoDialog && promoClose) {
+      promoClose.addEventListener('click', hidePromoDialog);
+      promoDialog.addEventListener('click', (event) => {
+        if (event.target === promoDialog) hidePromoDialog();
+      });
+    }
 
     dialogClose.addEventListener('click', () => serviceDialog.close());
     serviceDialog.addEventListener('click', (event) => {
