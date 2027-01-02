@@ -377,6 +377,21 @@
       color: #aab6c9;
       font-size: 15px;
     }
+    .harga-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .harga-coret {
+      color: #ef4444;
+      text-decoration-line: line-through;
+      text-decoration-style: double;
+      text-decoration-color: #dc2626;
+      text-decoration-thickness: 1.5px;
+      font-weight: 700;
+    }
     .media-library {
       max-width: 1180px;
       margin: 24px auto 0;
@@ -1364,16 +1379,21 @@
 
     loadMedia();
 
-    if (promoDialog && !localStorage.getItem('promoAkhirTahunHomestayNmSeen')) {
-      window.addEventListener('load', () => {
-        if (!promoDialog.open) promoDialog.showModal();
-      });
-    }
-
     const hidePromoDialog = () => {
-      localStorage.setItem('promoAkhirTahunHomestayNmSeen', 'true');
-      promoDialog.close();
+      if (promoDialog.open) promoDialog.close();
     };
+
+    const openPromoDialog = () => {
+      if (promoDialog && !promoDialog.open) promoDialog.showModal();
+    };
+
+    if (promoDialog) {
+      if (document.readyState === 'complete') {
+        requestAnimationFrame(openPromoDialog);
+      } else {
+        window.addEventListener('load', openPromoDialog, { once: true });
+      }
+    }
 
     if (promoDialog && promoClose) {
       promoClose.addEventListener('click', hidePromoDialog);
